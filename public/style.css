@@ -211,8 +211,18 @@ dialog h2 {
   margin: 0;
   max-width: 660px;
 }
-.signal button {
+.signalActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 14px;
+}
+#watchCoverage {
+  font-size: 0.88rem;
+  color: #dce8db;
+}
+.signal button {
   background: #d0ef9b;
   border-color: transparent;
   color: #163b26;

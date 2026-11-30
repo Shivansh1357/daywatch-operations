@@ -50,11 +50,14 @@
         <section class="signal" aria-labelledby="signalTitle">
           <div class="signalBody">
             <div class="eyebrow">
-              <span class="pulse">∿</span> RELIABILITY WATCH
+              <span class="pulse" aria-hidden="true">∿</span> RELIABILITY WATCH
             </div>
             <h2 id="signalTitle"></h2>
             <p id="signalDesc"></p>
-            <button id="inspect">Inspect service</button>
+            <div class="signalActions">
+              <button id="inspect">Inspect service</button>
+              <span id="watchCoverage"></span>
+            </div>
           </div>
           <div id="signalViz"></div>
         </section>
@@ -78,7 +81,7 @@
               <h2>Daily trend</h2>
               <p id="trendHelp"></p>
             </div>
-            <div class="tabs" aria-label="Trend metric">
+            <div class="tabs" role="group" aria-label="Trend metric">
               <button data-metric="errorRate" aria-pressed="true">
                 Error rate</button
               ><button data-metric="requests" aria-pressed="false">
@@ -106,9 +109,9 @@
         </section>
       </div>
     </main>
-    <dialog id="notes">
+    <dialog id="notes" aria-labelledby="notesTitle">
       <div class="panelHead">
-        <h2>Data notes</h2>
+        <h2 id="notesTitle">Data notes</h2>
         <button id="close">Close</button>
       </div>
       <p>

@@ -20,6 +20,7 @@ let state,
 const defaults = new URLSearchParams(location.search);
 function selectService(name) {
   fields.service.value = name;
+  fields.service.focus();
   refresh();
 }
 function cell(text, tag = "td") {
@@ -156,7 +157,7 @@ function chart() {
   }[metric];
 }
 function render() {
-  const { summary: s, signal, stats, issues, rows, daily } = state;
+  const { summary: s, signal, watch, stats, issues, rows, daily } = state;
   $("through").textContent = shortDate(state.max, true);
   $("quality").disabled = false;
   $("notesCount").textContent = issues.length;
@@ -179,7 +180,9 @@ function render() {
   $("report").hidden = !rows.length;
   $("status").textContent = rows.length
     ? ""
-    : "No usable records match these filters. Adjust the range, change the search or use Reset.";
+    : issues.length
+      ? "No usable records in this selection. Open Data notes to see which observations are missing or withheld."
+      : "No usable records match these filters. Adjust the range, change the search or use Reset.";
   if (!rows.length) return;
   $("volume").textContent = Intl.NumberFormat("en", {
     notation: "compact",
@@ -193,23 +196,40 @@ function render() {
   $("spend").textContent = money(s.cost);
   $("spendFoot").textContent =
     s.costs + " of " + s.count + " usable records priced";
-  $("signalTitle").textContent = signal
-    ? signal.service[0].toUpperCase() +
-      signal.service.slice(1) +
-      " error rate is climbing"
-    : daily.length < 14
-      ? "A longer window is needed"
-      : "No qualifying increase";
-  $("signalDesc").textContent = signal
-    ? percent(signal.after) +
-      " of requests failed on " +
+  let headline, evidence;
+  if (signal) {
+    const name = signal.service[0].toUpperCase() + signal.service.slice(1);
+    headline = name + " error rate is climbing";
+    evidence =
+      integer(signal.errors) +
+      " requests failed on " +
       shortDate(signal.split) +
       "–" +
       shortDate(signal.end) +
-      ", up from " +
+      ". The error rate rose from " +
       percent(signal.before) +
-      " the week before."
-    : "The watch compares two complete 7-day periods and flags an increase of at least 0.50 percentage points.";
+      " the previous week to " +
+      percent(signal.after) +
+      ".";
+  } else if (daily.length < 14) {
+    headline = "A longer window is needed";
+    evidence = "Select at least 14 days to compare two full weeks.";
+  } else if (watch.assessed === 0) {
+    headline = "Insufficient data to compare";
+    evidence =
+      "The watch needs a usable record for every selected region each day and some traffic in both weeks.";
+  } else {
+    headline = "No qualifying increase";
+    evidence =
+      "Among the services compared, none rose by 0.50 percentage points or more in the latest week.";
+  }
+  $("signalTitle").textContent = headline;
+  $("signalDesc").textContent = evidence;
+  $("watchCoverage").textContent =
+    watch.assessed +
+    " of " +
+    watch.selected +
+    (watch.selected === 1 ? " service compared" : " services compared");
   $("inspect").hidden = !signal || fields.service.value === signal.service;
   $("signalViz").replaceChildren();
   if (signal) {
@@ -219,26 +239,25 @@ function render() {
         const r = rows.filter(
           (r) => r.service === signal.service && r.date === d.date,
         );
-        return (
-          r.reduce((a, v) => a + v.errors, 0) /
-          r.reduce((a, v) => a + v.requests, 0)
-        );
+        const requests = r.reduce((a, v) => a + v.requests, 0);
+        return requests ? r.reduce((a, v) => a + v.errors, 0) / requests : null;
       });
     const high = Math.max(...recent);
     $("signalViz").innerHTML =
       '<svg aria-hidden="true" viewBox="0 0 200 56">' +
       recent
-        .map(
-          (n, i) =>
-            '<rect x="' +
-            (i * 14 + 2) +
-            '" y="' +
-            (55 - (50 * n) / high) +
-            '" width="9" height="' +
-            (50 * n) / high +
-            '" rx="2" fill="' +
-            (i < 7 ? "#80ab84" : "#c8f380") +
-            '"/>',
+        .map((n, i) =>
+          n === null
+            ? ""
+            : '<rect x="' +
+              (i * 14 + 2) +
+              '" y="' +
+              (55 - (50 * n) / high) +
+              '" width="9" height="' +
+              (50 * n) / high +
+              '" rx="2" fill="' +
+              (i < 7 ? "#80ab84" : "#c8f380") +
+              '"/>',
         )
         .join("") +
       "</svg>";

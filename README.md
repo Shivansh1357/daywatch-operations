@@ -4,6 +4,8 @@ A ten-minute morning briefing for an operations lead. Start with the reliability
 
 **[Open the live dashboard](https://daywatch-shivansh1357.netlify.app)** · [Product and architecture decisions](docs/decisions.md)
 
+![Morning briefing showing the Search alert, comparison coverage, fleet totals, and daily error trend.](docs/morning-briefing.png)
+
 ## Run it
 
 From this checkout with Node.js 22.12 or later installed, run `npm start`. Open **http://127.0.0.1:3000**. No install, API key, database, or network connection is needed. Set `PORT` to use a different port. Run `npm test` for the data and API tests.
@@ -13,6 +15,8 @@ From this checkout with Node.js 22.12 or later installed, run `npm start`. Open 
 1. Open the full dataset. Search had **42,156 failed requests** on October 24–30. Its error rate rose from **0.84% to 2.70%**, a **1.85 percentage-point** increase calculated before rounding.
 2. Choose **Inspect service**. The cards, chart, breakdown, export and data notes now refer to Search. Switch the chart to **Requests** to check whether traffic grew alongside failures. Expand **Daily values** for the numbers.
 3. Open **Data notes**. The negative Search cost on October 9 was excluded from spend. Its traffic still contributes to the error rate. Copy the page URL to share the same filters.
+
+Compare two services over the same fortnight. [Payments](https://daywatch-shivansh1357.netlify.app/?service=payments-api&start=2026-10-17) has 13 usable days and cannot be assessed. [Ledger](https://daywatch-shivansh1357.netlify.app/?service=ledger&start=2026-10-17) has all 14 days and stays below the increase threshold. The watch tells the lead which conclusion the data supports.
 
 ## Accounting for the rough edges
 

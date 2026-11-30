@@ -103,3 +103,33 @@ test("signal threshold includes exactly 0.50pp and requires complete paired week
   assert.equal(view(rows.filter((_, i) => i !== 3)).signal, null);
   assert.equal(view(rows.map((r) => ({ ...r, errors: 1 }))).signal, null);
 });
+
+test("watch coverage counts selected services even when their daily records are unavailable", async () => {
+  const window = "start=2026-10-17&end=2026-10-30";
+  const fleet = await api(window).json();
+  assert.deepEqual(fleet.watch, { assessed: 6, selected: 8 });
+  const payments = await api(window + "&service=payments-api").json();
+  assert.deepEqual(payments.watch, { assessed: 0, selected: 1 });
+  assert.equal(payments.signal, null);
+  const week = await api("start=2026-10-24&end=2026-10-30").json();
+  assert.deepEqual(week.watch, { assessed: 0, selected: 8 });
+});
+
+test("a region absent throughout the comparison window prevents a service-wide assessment", () => {
+  const rows = Array.from({ length: 15 }, (_, i) => ({
+    ...row,
+    date: "2026-10-" + String(i + 1).padStart(2, "0"),
+    errors: i < 8 ? 1 : 10,
+  }));
+  rows.push({ ...row, region: "us-east-1" });
+  const range = "start=2026-10-02&end=2026-10-15";
+  const all = view(rows, range);
+  assert.deepEqual(all.watch, { assessed: 0, selected: 1 });
+  assert.equal(all.signal, null);
+  const east = view(rows, range + "&q=us-east");
+  assert.deepEqual(east.watch, { assessed: 0, selected: 1 });
+  assert.deepEqual(east.rows, []);
+  const west = view(rows, range + "&q=eu-west");
+  assert.deepEqual(west.watch, { assessed: 1, selected: 1 });
+  assert.equal(west.signal.service, "search");
+});
