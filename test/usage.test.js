@@ -67,7 +67,11 @@ test("fixture reconciles from 241 source records to 238 usable records", async (
   assert.equal(d.summary.cost, 16616.27);
   assert.equal(d.summary.costs, 237);
   assert.equal(d.signal.service, "search");
+  assert.equal(d.signal.beforeRequests, 1605568);
+  assert.equal(d.signal.afterRequests, 1564182);
+  assert.equal(d.signal.beforeErrors, 13495);
   assert.equal(d.signal.errors, 42156);
+  assert.equal(d.signal.estimatedAdditionalErrors, 29009);
   assert.equal(
     d.issues.find((i) => i.kind === "Record absent").service,
     "web-gateway",
@@ -132,4 +136,16 @@ test("a region absent throughout the comparison window prevents a service-wide a
   const west = view(rows, range + "&q=eu-west");
   assert.deepEqual(west.watch, { assessed: 1, selected: 1 });
   assert.equal(west.signal.service, "search");
+});
+
+test("estimates additional failures at current traffic using unrounded baseline counts", () => {
+  const rows = Array.from({ length: 14 }, (_, i) => ({
+    ...row,
+    date: "2026-10-" + String(i + 1).padStart(2, "0"),
+    requests: i < 7 ? 123 : 3000,
+    errors: i < 7 ? 1 : 45,
+  }));
+  // 315 observed, versus 170.73 expected at 1 failure per 123 requests.
+  // Using the rounded baseline (0.81%) would instead estimate 145.
+  assert.equal(view(rows).signal.estimatedAdditionalErrors, 144);
 });

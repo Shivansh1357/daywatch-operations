@@ -227,7 +227,23 @@ dialog h2 {
   border-color: transparent;
   color: #163b26;
 }
+#comparison {
+  margin-top: 14px;
+  border-color: #51806b;
+}
+#comparison summary,
+#comparison th {
+  color: #e0ebd8;
+}
+#comparison td,
+#comparison th {
+  border-color: #51806b;
+}
+#impact {
+  margin-top: 8px;
+}
 .signalBody {
+  min-width: 0;
   flex: 1;
 }
 #signalViz {

@@ -30,6 +30,8 @@ These six accepted decisions cover the product, data contract, operational signa
 
 **Consequence.** Both windows contain each weekday once. A one-day or incomplete selection still supports exploration but cannot support this comparison. Low-volume noise can qualify, and the threshold may miss smaller changes on critical services. Display the two rates and keep the flag advisory. The rounded displayed rates can differ by 0.01 point from the separately rounded delta.
 
+**Impact estimate.** Compare observed failures with current requests multiplied by the preceding week’s unrounded failure rate. An operator can separate a traffic-volume increase from a change in observed reliability. Changes in request mix can still move the rate. This comparison alone cannot identify the incident cause or the number of affected users.
+
 **Coverage check.** The October 19 gap leaves Payments and Web Gateway ineligible for the final comparison. Show how many selected services could be assessed, including when none can. A quiet result can justify moving to the next service. Missing evidence calls for checking the feed.
 
 **Revisit when** there is enough history and incident feedback to evaluate thresholds by service.

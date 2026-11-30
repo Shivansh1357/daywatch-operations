@@ -232,7 +232,33 @@ function render() {
     (watch.selected === 1 ? " service compared" : " services compared");
   $("inspect").hidden = !signal || fields.service.value === signal.service;
   $("signalViz").replaceChildren();
+  $("comparison").hidden = !signal;
   if (signal) {
+    table(
+      "weekTable",
+      ["Week starting", "Requests", "Failures", "Error rate"],
+      [
+        [
+          shortDate(signal.prior),
+          integer(signal.beforeRequests),
+          integer(signal.beforeErrors),
+          percent(signal.before),
+        ],
+        [
+          shortDate(signal.split),
+          integer(signal.afterRequests),
+          integer(signal.errors),
+          percent(signal.after),
+        ],
+      ],
+    );
+    $("impact").textContent =
+      "At the previous week’s error rate, this week’s traffic would imply about " +
+      integer(signal.errors - signal.estimatedAdditionalErrors) +
+      " failures. Observed failures exceeded that estimate by " +
+      integer(signal.estimatedAdditionalErrors) +
+      ".";
+
     const recent = daily
       .filter((d) => d.date >= signal.prior)
       .map((d) => {
