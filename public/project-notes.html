@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Project notes · Daywatch</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header><div class="bar"><a class="brand" href="/"><img src="/icon.svg" alt="">Daywatch</a></div></header>
+    <main class="projectNotes">
+      <h1>Project notes</h1>
+      <section><h2>What did you build?</h2><p>I built Daywatch, a morning dashboard that helps an operations lead decide which service to investigate. It shows that Search handled fewer requests in the final week but had about 29,000 more failures than its previous error rate would predict, and it flags services where missing data prevents a reliable comparison.</p></section>
+      <section><h2>How did you use the coding agent?</h2><p>I used Codex to inspect the dataset, build the API and dashboard, and test the deployed app. I asked it to review the result from an operator’s perspective, which caught a misleading message for Payments. A missing day had prevented the comparison, so we changed the dashboard to say that explicitly.</p></section>
+      <section><h2>What would you change with more time?</h2><p>I’d test the alert against past incidents and each service’s reliability target. A service can stay unhealthy for two weeks without getting worse, and I’d want the morning briefing to catch that too.</p></section>
+      <nav aria-label="Project links"><a href="/">Open dashboard</a> · <a href="https://github.com/Shivansh1357/daywatch-operations">GitHub repository</a></nav>
+    </main>
+  </body>
+</html>

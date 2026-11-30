@@ -41,6 +41,16 @@ The [supplied fixture](https://hiring.safeai.global/datasets/service-usage.json)
 
 Example: [/api/usage?service=search&start=2026-10-17&end=2026-10-30](https://daywatch-shivansh1357.netlify.app/api/usage?service=search&start=2026-10-17&end=2026-10-30)
 
-## With more time
+## Assessment answers
 
-Calibrate the reliability watch against service-specific objectives and historical incidents. Measure how often an operator would act on a flag before changing the current 0.50-point threshold. The current fixture supports a descriptive signal, but cannot establish its paging precision.
+### What did you build?
+
+I built Daywatch, a morning dashboard that helps an operations lead decide which service to investigate. It shows that Search handled fewer requests in the final week but had about 29,000 more failures than its previous error rate would predict, and it flags services where missing data prevents a reliable comparison.
+
+### How did you use the coding agent?
+
+I used Codex to inspect the dataset, build the API and dashboard, and test the deployed app. I asked it to review the result from an operator’s perspective, which caught a misleading message for Payments. A missing day had prevented the comparison, so we changed the dashboard to say that explicitly.
+
+### What would you change with more time?
+
+I’d test the alert against past incidents and each service’s reliability target. A service can stay unhealthy for two weeks without getting worse, and I’d want the morning briefing to catch that too.
