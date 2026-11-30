@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#103f34" />
+    <title>Daywatch · Morning briefing</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/"><img src="/icon.svg" alt="" />Daywatch</a
+        ><span class="sep"></span
+        ><span class="workspace">Operations workspace</span
+        ><button id="quality" class="audit">
+          Data notes <span id="notesCount"></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="eyebrow"><i></i> SERVICE OPERATIONS</div>
+          <h1>Morning briefing</h1>
+          <p>Traffic, reliability and spend across your services.</p>
+        </div>
+        <div class="snapshot">
+          <span>DATASET THROUGH</span><strong id="through">—</strong>
+        </div>
+      </div>
+      <form id="filters">
+        <label
+          >Service<select name="service">
+            <option value="">All services</option>
+          </select></label
+        ><label>From<input type="date" name="start" required /></label
+        ><label>Through<input type="date" name="end" required /></label
+        ><label class="search"
+          >Search<input
+            type="search"
+            name="q"
+            placeholder="Service or region" /></label
+        ><button type="button" id="reset">Reset</button>
+      </form>
+      <p id="status" role="status">Loading usage…</p>
+      <div id="report" hidden>
+        <section class="signal" aria-labelledby="signalTitle">
+          <div class="signalBody">
+            <div class="eyebrow">
+              <span class="pulse">∿</span> RELIABILITY WATCH
+            </div>
+            <h2 id="signalTitle"></h2>
+            <p id="signalDesc"></p>
+            <button id="inspect">Inspect service</button>
+          </div>
+          <div id="signalViz"></div>
+        </section>
+        <section class="cards" aria-label="Key metrics">
+          <article>
+            <h3>Request volume</h3>
+            <strong id="volume"></strong><small id="volumeFoot"></small>
+          </article>
+          <article>
+            <h3>Error rate</h3>
+            <strong id="rate"></strong><small id="errorFoot"></small>
+          </article>
+          <article>
+            <h3>Reported spend</h3>
+            <strong id="spend"></strong><small id="spendFoot"></small>
+          </article>
+        </section>
+        <section class="panel">
+          <div class="panelHead">
+            <div>
+              <h2>Daily trend</h2>
+              <p id="trendHelp"></p>
+            </div>
+            <div class="tabs" aria-label="Trend metric">
+              <button data-metric="errorRate" aria-pressed="true">
+                Error rate</button
+              ><button data-metric="requests" aria-pressed="false">
+                Requests</button
+              ><button data-metric="cost" aria-pressed="false">Spend</button>
+            </div>
+          </div>
+          <div id="chart"></div>
+          <details>
+            <summary>Daily values</summary>
+            <div class="scroll" id="days"></div>
+          </details>
+        </section>
+        <section class="panel">
+          <div class="panelHead">
+            <div>
+              <h2>Service breakdown</h2>
+              <p>
+                Ordered by failed requests. Select a service to investigate.
+              </p>
+            </div>
+            <button id="export">Export records ↓</button>
+          </div>
+          <div class="scroll" id="table"></div>
+        </section>
+      </div>
+    </main>
+    <dialog id="notes">
+      <div class="panelHead">
+        <h2>Data notes</h2>
+        <button id="close">Close</button>
+      </div>
+      <p>
+        Decisions affecting the selected slice. Spend totals include only
+        reported, nonnegative amounts.
+      </p>
+      <div id="notesList"></div>
+    </dialog>
+  </body>
+</html>
